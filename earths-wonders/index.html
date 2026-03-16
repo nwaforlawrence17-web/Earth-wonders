@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Earth's Wonders is a cinematic gallery of the most beautiful places on Earth."
+    />
+    <title>Earth's Wonders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="dark">
+    <div class="app">
+      <header class="site-header">
+        <div class="logo">
+          <span class="logo-mark">E</span>
+          <div>
+            <p class="logo-title">Earth's Wonders</p>
+            <p class="logo-subtitle">Cinematic Travel Gallery</p>
+          </div>
+        </div>
+        <nav class="site-nav">
+          <a href="#hero">Home</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#featured">Featured</a>
+          <a href="#map">Map</a>
+          <a href="#favorites">Favorites</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <span class="toggle-icon" data-theme-icon>Dark</span>
+        </button>
+      </header>
+
+      <main>
+        <section id="hero" class="hero">
+          <div id="hero-slides" class="hero-slides"></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <p class="hero-kicker">Earth's Wonders</p>
+            <h1>Explore the Most Beautiful Places on Earth</h1>
+            <p class="hero-subtitle">
+              High-resolution images from around the world.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#gallery">View Gallery</a>
+              <button id="explore-now" class="btn btn-ghost">
+                Explore Now
+              </button>
+            </div>
+            <div class="hero-meta">
+              <span id="hero-location">Location</span>
+              <span id="hero-credit">Credit</span>
+            </div>
+          </div>
+          <div class="hero-controls">
+            <button class="hero-nav" data-hero-prev aria-label="Previous slide">
+              Prev
+            </button>
+            <button class="hero-nav" data-hero-next aria-label="Next slide">
+              Next
+            </button>
+          </div>
+          <div class="hero-thumbs">
+            <p class="section-label">Featured previews</p>
+            <div id="hero-thumbs" class="thumb-track"></div>
+          </div>
+        </section>
+
+        <section id="photo-of-day" class="photo-day">
+          <div class="section-header">
+            <div>
+              <p class="section-label">Daily highlight</p>
+              <h2>Photo of the Day</h2>
+            </div>
+            <p class="section-description">
+              A fresh perspective every day, curated from the world.
+            </p>
+          </div>
+          <div class="photo-day-card" id="photo-day-card">
+            <div class="photo-day-info">
+              <h3 id="photo-day-title">Loading</h3>
+              <p id="photo-day-location">Loading location</p>
+              <p id="photo-day-description">Loading description</p>
+              <button id="photo-day-cta" class="btn btn-primary">
+                Open Slideview
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="featured" class="featured">
+          <div class="section-header">
+            <div>
+              <p class="section-label">Featured</p>
+              <h2>Autoplay Showcase</h2>
+            </div>
+            <p class="section-description">
+              Smooth cinematic slides for every category.
+            </p>
+          </div>
+          <div class="carousel" data-carousel="featured">
+            <button class="carousel-btn" data-carousel-prev aria-label="Previous">
+              Prev
+            </button>
+            <div id="featured-track" class="carousel-track"></div>
+            <button class="carousel-btn" data-carousel-next aria-label="Next">
+              Next
+            </button>
+          </div>
+        </section>
+
+        <section id="gallery" class="gallery">
+          <div class="section-header">
+            <div>
+              <p class="section-label">Gallery</p>
+              <h2>Explore by Category</h2>
+            </div>
+            <p class="section-description">
+              Search, filter, and dive into every high-resolution scene.
+            </p>
+          </div>
+
+          <div class="gallery-controls">
+            <div class="search-wrap">
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search location, country, or category"
+                autocomplete="off"
+              />
+            </div>
+            <div class="filters">
+              <select id="filter-continent">
+                <option value="all">All Continents</option>
+                <option value="North America">North America</option>
+                <option value="South America">South America</option>
+                <option value="Europe">Europe</option>
+                <option value="Africa">Africa</option>
+                <option value="Asia">Asia</option>
+                <option value="Oceania">Oceania</option>
+                <option value="Global">Global</option>
+              </select>
+              <select id="filter-type">
+                <option value="all">All Landscapes</option>
+              </select>
+              <select id="filter-popularity">
+                <option value="all">All Popularity</option>
+                <option value="top">Top 10</option>
+                <option value="popular">Popular</option>
+                <option value="rising">Rising</option>
+                <option value="hidden">Hidden Gems</option>
+              </select>
+            </div>
+            <div id="category-chips" class="category-chips"></div>
+          </div>
+
+          <div class="gallery-preview">
+            <p class="section-label">Preview strip</p>
+            <div id="gallery-preview-track" class="thumb-track"></div>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </section>
+
+        <section id="category-carousels" class="category-carousels">
+          <div class="section-header">
+            <div>
+              <p class="section-label">Categories</p>
+              <h2>Autoplay by Landscape</h2>
+            </div>
+            <p class="section-description">
+              Slide through each terrain with smooth motion.
+            </p>
+          </div>
+          <div id="category-carousel-list" class="category-carousel-list"></div>
+        </section>
+
+        <section id="top10" class="top10">
+          <div class="section-header">
+            <div>
+              <p class="section-label">Top 10</p>
+              <h2>Most Stunning Places</h2>
+            </div>
+            <p class="section-description">
+              The highest rated highlights across the planet.
+            </p>
+          </div>
+          <div id="top10-grid" class="top10-grid"></div>
+        </section>
+
+        <section id="quotes" class="quotes-section scroll-reveal">
+          <div class="section-header">
+            <div>
+              <p class="section-label">Traveler Wisdom</p>
+              <h2>Voices of the World</h2>
+            </div>
+          </div>
+          <div class="quotes-container">
+            <div class="quote-card">
+              <p class="quote-text">"The world is a book and those who do not travel read only one page."</p>
+              <p class="quote-author">Saint Augustine</p>
+            </div>
+            <div class="quote-card">
+              <p class="quote-text">"Travel makes one modest. You see what a tiny place you occupy in the world."</p>
+              <p class="quote-author">Gustave Flaubert</p>
+            </div>
+            <div class="quote-card">
+              <p class="quote-text">"A journey of a thousand miles begins with a single step."</p>
+              <p class="quote-author">Lao Tzu</p>
+            </div>
+            <div class="quote-card">
+              <p class="quote-text">"To travel is to live."</p>
+              <p class="quote-author">Hans Christian Andersen</p>
+            </div>
+            <div class="quote-card">
+              <p class="quote-text">"Not all those who wander are lost."</p>
+              <p class="quote-author">J.R.R. Tolkien</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="map" class="map">
+          <div class="section-header">
+            <div>
+              <p class="section-label">Interactive map</p>
+              <h2>Navigate the World</h2>
+            </div>
+            <p class="section-description">
+              Click a region to reveal its most beautiful locations.
+            </p>
+          </div>
+          <div class="map-wrapper">
+            <svg
+              id="world-map"
+              class="world-map"
+              viewBox="0 0 1000 520"
+              role="img"
+              aria-label="World map with clickable regions"
+            >
+              <rect
+                data-continent="North America"
+                x="40"
+                y="140"
+                width="260"
+                height="140"
+                rx="48"
+              />
+              <rect
+                data-continent="South America"
+                x="210"
+                y="310"
+                width="150"
+                height="160"
+                rx="52"
+              />
+              <rect
+                data-continent="Europe"
+                x="420"
+                y="140"
+                width="140"
+                height="90"
+                rx="36"
+              />
+              <rect
+                data-continent="Africa"
+                x="460"
+                y="260"
+                width="170"
+                height="190"
+                rx="50"
+              />
+              <rect
+                data-continent="Asia"
+                x="640"
+                y="120"
+                width="300"
+                height="170"
+                rx="60"
+              />
+              <rect
+                data-continent="Oceania"
+                x="720"
+                y="360"
+                width="200"
+                height="110"
+                rx="48"
+              />
+              <text x="170" y="210" class="map-label">North America</text>
+              <text x="285" y="390" class="map-label">South America</text>
+              <text x="490" y="185" class="map-label">Europe</text>
+              <text x="545" y="355" class="map-label">Africa</text>
+              <text x="790" y="205" class="map-label">Asia</text>
+              <text x="820" y="415" class="map-label">Oceania</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- History Explorer Section -->
+        <section id="history-explorer" class="history-explorer scroll-reveal">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-kicker">Journey Through Time</span>
+              <h2>History Explorer</h2>
+              <p>Discover the explorers and discoveries that shaped our understanding of the world.</p>
+            </div>
+
+            <!-- History Search & Timeline -->
+            <div class="history-controls glass">
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="history-search" placeholder="Search explorers or places...">
+              </div>
+              <div class="timeline-box">
+                <label for="history-timeline">Historical Period: <span id="timeline-year">1000 - 2026</span></label>
+                <div class="timeline-slider-container">
+                  <input type="range" id="history-timeline" min="1000" max="2026" value="1000" step="1">
+                  <div class="timeline-marks">
+                    <span>1000</span>
+                    <span>1500</span>
+                    <span>1800</span>
+                    <span>2026</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Discovery Map -->
+            <div class="discovery-map-container glass">
+              <div id="discovery-map" class="discovery-map">
+                <!-- Animated SVG Map will be injected here -->
+              </div>
+              <div class="map-legend">
+                <div class="legend-item"><span class="dot discovery"></span> Key Discovery</div>
+                <div class="legend-item"><span class="route"></span> Explorer Route</div>
+              </div>
+            </div>
+
+            <!-- History Results -->
+            <div id="history-results" class="history-grid">
+              <!-- History cards will be dynamically loaded here -->
+              <div class="loading-shimmer history-card-shimmer"></div>
+              <div class="loading-shimmer history-card-shimmer"></div>
+              <div class="loading-shimmer history-card-shimmer"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="favorites" class="favorites">
+          <div class="section-header">
+            <div>
+              <p class="section-label">Saved</p>
+              <h2>Your Favorites</h2>
+            </div>
+            <p class="section-description">
+              Tap hearts to save photos for later.
+            </p>
+          </div>
+          <div id="favorites-grid" class="favorites-grid"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          Earth's Wonders is built for immersive exploration. Images load from
+          Unsplash or curated sources when an API key is not provided.
+        </p>
+      </footer>
+    </div>
+
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <div class="lightbox-content">
+        <button class="lightbox-close" data-lightbox-close aria-label="Close">
+          Close
+        </button>
+        <div class="lightbox-main">
+          <button class="lightbox-nav" data-lightbox-prev aria-label="Previous">
+            Prev
+          </button>
+          <img
+            id="lightbox-image"
+            src=""
+            alt="High resolution view"
+            loading="eager"
+          />
+          <button class="lightbox-nav" data-lightbox-next aria-label="Next">
+            Next
+          </button>
+        </div>
+        <div class="lightbox-info">
+          <div>
+            <h3 id="lightbox-title">Title</h3>
+            <p id="lightbox-location">Location</p>
+            <p id="lightbox-description">Description</p>
+          </div>
+          <div class="lightbox-meta">
+            <p id="lightbox-category">Category</p>
+            <p id="lightbox-credit">Credit</p>
+            <button id="lightbox-fav" class="btn btn-ghost">
+              Save Favorite
+            </button>
+          </div>
+        </div>
+        <div class="lightbox-thumbs">
+          <p class="section-label">Preview thumbnails</p>
+          <div id="lightbox-thumbs" class="thumb-track"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+    <script src="history.js"></script>
+  </body>
+</html>
